@@ -1,22 +1,23 @@
-const createNextIntlPlugin = require("next-intl/plugin");
-
-const withNextIntl = createNextIntlPlugin("./i18n.ts");
-
 const withBundleAnalyzer = require("@next/bundle-analyzer")({
   enabled: process.env.ANALYZE === "true",
 });
+
+const createNextIntlPlugin = require("next-intl/plugin");
+
+const withNextIntl = createNextIntlPlugin();
 
 /** @type {import("next").NextConfig} */
 
 const nextConfig = {
   sassOptions: {
-    includePaths: ["./src/core/styles/"],
-    // eslint-disable-next-line quotes
-    prependData: '@import "helper.scss";',
+    // includePaths: [path.join(__dirname, "src/core/styles")],
+    // prependData: "@use '@styles/_helper.scss' as *;",
   },
   images: {
     formats: ["image/webp"],
   },
+
+  turbopack: {},
 
   webpack(config) {
     const fileLoaderRule = config.module.rules.find(rule => rule.test?.test?.(".svg"));

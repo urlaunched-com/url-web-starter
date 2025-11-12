@@ -1,6 +1,14 @@
-import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { combineReducers, configureStore, createSlice } from "@reduxjs/toolkit";
 
-const rootReducer = combineReducers({});
+const dummySlice = createSlice({
+  name: "dummy",
+  initialState: {},
+  reducers: {}
+});
+
+const rootReducer = combineReducers({
+  dummy: dummySlice.reducer
+});
 
 const makeStore = () => {
   return configureStore({

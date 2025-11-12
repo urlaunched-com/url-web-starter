@@ -8,7 +8,7 @@ import { AppStore } from "@/shared";
 import { makeStore } from "../../model";
 
 const StoreProvider: FC<PropsWithChildren> = ({ children }) => {
-  const storeRef = useRef<AppStore>();
+  const storeRef = useRef<AppStore>(null);
   if (!storeRef.current) {
     storeRef.current = makeStore();
   }
