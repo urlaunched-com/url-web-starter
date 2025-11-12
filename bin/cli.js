@@ -125,9 +125,9 @@ inquirer.prompt(questions).then((answers) => {
     // Run yarn in the project directory
     execSync('yarn', {cwd: projectPath, stdio: 'inherit'});
 
-    // Ensure figma-export is installed globally
+    // Ensure figma-export is installed
     try {
-        execSync('yarn global add figma-export-js', {stdio: 'inherit'});
+        execSync('yarn dlx figma-export-js', {stdio: 'inherit'});
     } catch (error) {
         console.error('Error installing figma-export-js:', error);
         process.exit(1);
