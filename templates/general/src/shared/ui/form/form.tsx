@@ -1,3 +1,4 @@
+"use client";
 import classNames from "classnames";
 import { PropsWithChildren } from "react";
 import { DefaultValues, FormProvider, useForm } from "react-hook-form";

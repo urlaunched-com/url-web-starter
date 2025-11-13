@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "lint:ts": "eslint \"**/*.{js,jsx,ts,tsx}\"",
     "lint:ts:fix": "eslint \"**/*.{js,jsx,ts,tsx}\" --fix",
     "prettier:fix": "prettier --write \"(src|app)/**/*.{js,jsx,ts,tsx}\"",
@@ -25,10 +25,10 @@
     "axios": "^1.6.8",
     "classnames": "^2.5.1",
     "firebase": "^10.11.0",
-    "next": "14.0.4",
-    "next-intl": "^3.15.0",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "16.0.1",
+    "next-intl": "^4.4.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
     "react-hook-form": "^7.53.0",
     "react-redux": "^9.0.4",
     "sharp": "^0.33.5",
@@ -37,6 +37,7 @@
     "ts-jest": "^29.1.2"
   },
   "devDependencies": {
+    "@eslint/compat": "^1.4.1",
     "@testing-library/jest-dom": "^6.4.2",
     "@testing-library/react": "^14.3.0",
     "@testing-library/user-event": "^14.5.2",
@@ -48,8 +49,8 @@
     "tsconfig-paths-jest": "^0.0.1",
     "eslint-plugin-testing-library": "^6.2.2",
     "@feature-sliced/eslint-config": "^0.1.0-beta.6",
-    "@next/bundle-analyzer": "^14.2.6",
-    "@next/eslint-plugin-next": "^14.2.6",
+    "@next/bundle-analyzer": "16.0.1",
+    "@next/eslint-plugin-next": "^16.0.1",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
@@ -57,9 +58,9 @@
     "@typescript-eslint/eslint-plugin": "^8.3.0",
     "@typescript-eslint/parser": "^8.3.0",
     "cross-env": "^7.0.3",
-    "eslint": "^8.2.0",
+    "eslint": "^9",
     "eslint-config-airbnb": "19.0.4",
-    "eslint-config-next": "14.0.4",
+    "eslint-config-next": "^16.0.1",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-boundaries": "^4.2.0",
     "eslint-plugin-import": "^2.29.1",
@@ -80,5 +81,9 @@
     "stylelint-selector-bem-pattern": "^4.0.0",
     "ts-node": "^10.9.2",
     "typescript": "^5"
+  },
+  "resolutions": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2"
   }
 }

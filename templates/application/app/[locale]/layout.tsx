@@ -8,8 +8,12 @@ import { AnalyticsProvider, classname, E_SupportedLocales, StoreProvider } from 
 import "@/core/styles/main.scss";
 import { Footer, Header } from "@/widgets";
 
-export async function generateMetadata({params: {locale}}: { params: { locale: string } }): Promise<Metadata> {
-  const t = await getTranslations({locale, namespace: "meta"});
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const params = await props.params;
+
+  const { locale } = params;
+
+  const t = await getTranslations({ locale, namespace: "meta" });
 
   return {
     metadataBase: new URL("https://canonical.com"),
@@ -21,69 +25,52 @@ export async function generateMetadata({params: {locale}}: { params: { locale: s
       url: "/",
       type: "website",
       images: "/assets/images/meta-picture.png",
-      siteName: "WebStarter",
+      siteName: "WebStarter"
     },
     alternates: {
-      canonical: "/",
+      canonical: "/"
     },
     icons: [
       {
-        rel: "icon",
-        url: "/assets/icons/favicons/favicon.ico",
+        url: "/assets/icons/favicons/favicon-20x20.png",
+        sizes: "20x20",
+        type: "image/png"
       },
       {
-        rel: "icon",
-        type: "image/svg+xml",
-        sizes: "any",
-        url: "/assets/icons/favicons/favicon.svg",
+        url: "/assets/icons/favicons/favicon-29x29.png",
+        sizes: "29x29",
+        type: "image/png"
       },
       {
-        rel: "icon",
-        type: "image/png",
-        sizes: "192x192",
-        url: "/assets/icons/favicons/android-chrome-192x192.png",
+        url: "/assets/icons/favicons/favicon-40x40.png",
+        sizes: "40x40",
+        type: "image/png"
       },
       {
-        rel: "icon",
-        type: "image/png",
-        sizes: "96x96",
-        url: "/assets/icons/favicons/favicon-96x96.png",
+        url: "/assets/icons/favicons/favicon-60x60.png",
+        sizes: "60x60",
+        type: "image/png"
       },
       {
-        rel: "icon",
-        type: "image/png",
-        sizes: "32x32",
-        url: "/assets/icons/favicons/favicon-32x32.png",
+        url: "/assets/icons/favicons/favicon-80x80.png",
+        sizes: "80x80",
+        type: "image/png"
       },
       {
-        rel: "icon",
-        type: "image/png",
-        sizes: "16x16",
-        url: "/assets/icons/favicons/favicon-16.png",
+        url: "/assets/icons/favicons/favicon-120x120.png",
+        sizes: "120x120",
+        type: "image/png"
       },
       {
-        rel: "apple-touch-icon",
-        type: "image/png",
-        sizes: "32x32",
-        url: "/assets/icons/favicons/favicon-32.png",
-      },
-      {
-        rel: "apple-touch-icon",
-        type: "image/png",
-        sizes: "16x16",
-        url: "/assets/icons/favicons/favicon-16.png",
-      },
-      {
-        rel: "apple-touch-icon",
-        type: "image/png",
+        url: "/assets/icons/favicons/favicon-180x180.png",
         sizes: "180x180",
-        url: "/assets/icons/favicons/apple-touch-icon-180x180.png",
+        type: "image/png"
       },
       {
         rel: "manifest",
-        url: "/manifest",
-      },
-    ],
+        url: "/manifest"
+      }
+    ]
   };
 }
 
@@ -92,7 +79,7 @@ export const viewport: Viewport = {
   width: "device-width",
   minimumScale: 1,
   maximumScale: 1,
-  userScalable: false,
+  userScalable: false
 };
 
 interface IRootLayoutProps {
@@ -101,23 +88,27 @@ interface IRootLayoutProps {
   };
 }
 
-const RootLayout: FC<PropsWithChildren<IRootLayoutProps>> = ({params: {locale}, children}) => {
+const RootLayout: FC<PropsWithChildren<IRootLayoutProps>> = props => {
+  const { locale } = props.params;
+
+  const { children } = props;
+
   const messages = useMessages();
 
   return (
     <html lang={locale}>
-    <head lang={locale || E_SupportedLocales.EN}/>
-    <body className={classname}>
-    <StoreProvider>
-      <NextIntlClientProvider locale={locale} messages={messages}>
-        <AnalyticsProvider>
-          <Header/>
-          <main className="main">{children}</main>
-          <Footer/>
-        </AnalyticsProvider>
-      </NextIntlClientProvider>
-    </StoreProvider>
-    </body>
+      <head lang={locale || E_SupportedLocales.EN} />
+      <body className={classname}>
+        <StoreProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <AnalyticsProvider>
+              <Header />
+              <main className="main">{children}</main>
+              <Footer />
+            </AnalyticsProvider>
+          </NextIntlClientProvider>
+        </StoreProvider>
+      </body>
     </html>
   );
 };
