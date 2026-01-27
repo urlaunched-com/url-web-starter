@@ -1,114 +1,73 @@
-import { Metadata, Viewport } from "next";
-import { NextIntlClientProvider, useMessages } from "next-intl";
+import { Metadata, ResolvingMetadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { Locale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import React, { FC, PropsWithChildren } from "react";
 
-import { AnalyticsProvider, classname, E_SupportedLocales } from "@/core";
+import { fonts } from "@/app/config";
+import {
+  createAlternateLanguages,
+  generateIcons,
+  getPathnameFromMetadataState,
+} from "@/app/lib";
+import { ContentProvider, I18nProvider, QueryProvider } from "@/app/providers";
+import "@/app/styles";
+import { ILayoutProps, IMetaParams } from "@/shared/model";
 
-import "@/core/styles/main.scss";
-import { Footer, Header } from "@/widgets";
+export async function generateMetadata(
+  { params }: IMetaParams,
+  state: ResolvingMetadata,
+): Promise<Metadata> {
+  const { locale } = await params;
+  const localeTyped = locale as Locale;
+  const t = await getTranslations({ locale: localeTyped, namespace: "meta" });
+  const path = getPathnameFromMetadataState(state);
+  const pathWithoutLocale = path?.slice(3);
 
-export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const params = await props.params;
-
-  const { locale } = params;
-
-  const t = await getTranslations({ locale, namespace: "meta" });
-
+  const headersList = await headers();
+  const host = headersList.get("host") || "localhost:3000";
+  const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
+  const baseUrl = `https://${host}`;
   return {
-    metadataBase: new URL("https://canonical.com"),
+    metadataBase: new URL(baseUrl),
     title: t("home.title"),
     description: t("home.description"),
     openGraph: {
       title: t("home.openGraph.title"),
       description: t("home.openGraph.description"),
-      url: "/",
+      url: `/${locale}${pathWithoutLocale}`,
       type: "website",
       images: "/assets/images/meta-picture.png",
-      siteName: "WebStarter"
+      locale: localeTyped,
     },
     alternates: {
-      canonical: "/"
+      canonical: `/${locale}${pathWithoutLocale}`,
+      languages: createAlternateLanguages(pathWithoutLocale),
     },
-    icons: [
-      {
-        url: "/assets/icons/favicons/favicon-20x20.png",
-        sizes: "20x20",
-        type: "image/png"
-      },
-      {
-        url: "/assets/icons/favicons/favicon-29x29.png",
-        sizes: "29x29",
-        type: "image/png"
-      },
-      {
-        url: "/assets/icons/favicons/favicon-40x40.png",
-        sizes: "40x40",
-        type: "image/png"
-      },
-      {
-        url: "/assets/icons/favicons/favicon-60x60.png",
-        sizes: "60x60",
-        type: "image/png"
-      },
-      {
-        url: "/assets/icons/favicons/favicon-80x80.png",
-        sizes: "80x80",
-        type: "image/png"
-      },
-      {
-        url: "/assets/icons/favicons/favicon-120x120.png",
-        sizes: "120x120",
-        type: "image/png"
-      },
-      {
-        url: "/assets/icons/favicons/favicon-180x180.png",
-        sizes: "180x180",
-        type: "image/png"
-      },
-      {
-        rel: "manifest",
-        url: "/manifest"
-      }
-    ]
+    icons: generateIcons(),
   };
 }
 
 export const viewport: Viewport = {
-  initialScale: 1,
-  width: "device-width",
   minimumScale: 1,
   maximumScale: 1,
-  userScalable: false
+  userScalable: false,
 };
 
-interface IRootLayoutProps {
-  params: {
-    locale: E_SupportedLocales;
-  };
-}
-
-const RootLayout: FC<PropsWithChildren<IRootLayoutProps>> = props => {
-  const { locale } = props.params;
-
-  const { children } = props;
-
-  const messages = useMessages();
-
+const Layout = async ({ children, params }: ILayoutProps) => {
+  const { locale } = await params;
+  const localeTyped = locale as Locale;
   return (
-    <html lang={locale}>
-      <head lang={locale || E_SupportedLocales.EN} />
-      <body className={classname}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <AnalyticsProvider>
-            <Header />
-            <main className="main">{children}</main>
-            <Footer />
-          </AnalyticsProvider>
-        </NextIntlClientProvider>
+    <html lang={locale} className={fonts}>
+      <head lang={locale}></head>
+      <body>
+        <I18nProvider locale={localeTyped}>
+          <QueryProvider>
+            <ContentProvider>{children}</ContentProvider>
+          </QueryProvider>
+        </I18nProvider>
       </body>
     </html>
   );
 };
 
-export default RootLayout;
+export default Layout;

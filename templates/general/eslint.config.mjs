@@ -7,6 +7,7 @@ import { FlatCompat } from "@eslint/eslintrc";
 import js from "@eslint/js";
 import tsParser from "@typescript-eslint/parser";
 import { defineConfig, globalIgnores } from "eslint/config";
+import i18next from "eslint-plugin-i18next";
 import jsxA11Y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -18,39 +19,65 @@ const __dirname = path.dirname(__filename);
 const compat = new FlatCompat({
   baseDirectory: __dirname,
   recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all
+  allConfig: js.configs.all,
 });
 
 export default defineConfig([
   globalIgnores([
     "public/scripts/**.js",
     "src/shared/locales",
+    "eslint-local-rules/**",
     "**/*.spec.ts",
     "**/react-email-starter",
-    "**/axios-base-query.ts"
+    "**/axios-base-query.ts",
+    "eslint.config.*",
+    ".eslintrc.*",
+    ".eslintignore",
+    ".prettierrc*",
+    "prettier.config.*",
+    ".prettierignore",
+    "next.config.*",
+    "postcss.config.*",
+    "tailwind.config.*",
+    "tsconfig.json",
+    "tsconfig.*.json",
+    "jest.config.*",
+    "jest.setup.*",
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "*.config.js",
+    "*.config.mjs",
+    "*.config.ts",
+    "*.config.cjs",
+    "components.json",
+    "steiger.config.*",
   ]),
   {
     extends: [
       ...compat.extends("plugin:react/recommended"),
       ...compat.extends("airbnb"),
-      ...compat.extends("@feature-sliced/eslint-config/rules/import-order/experimental"),
+      ...compat.extends(
+        "@feature-sliced/eslint-config/rules/import-order/experimental",
+      ),
       ...compat.extends("@feature-sliced/eslint-config/rules/public-api"),
       ...compat.extends("@feature-sliced/eslint-config/rules/layers-slices"),
       ...compat.extends("prettier"),
-      ...compat.extends("plugin:prettier/recommended")
+      ...compat.extends("plugin:prettier/recommended"),
     ],
 
     plugins: {
       react,
       "jsx-a11y": jsxA11Y,
       "react-hooks": fixupPluginRules(reactHooks),
-      "unused-imports": unusedImports
+      "unused-imports": unusedImports,
+      i18next,
     },
 
     languageOptions: {
       globals: {
         ...globals.node,
-        ...globals.browser
+        ...globals.browser,
       },
 
       parser: tsParser,
@@ -59,17 +86,17 @@ export default defineConfig([
 
       parserOptions: {
         ecmaFeatures: {
-          jsx: true
-        }
-      }
+          jsx: true,
+        },
+      },
     },
 
     settings: {
       "import/resolver": {
         typescript: {
-          alwaysTryTypes: true
-        }
-      }
+          alwaysTryTypes: true,
+        },
+      },
     },
 
     rules: {
@@ -89,8 +116,8 @@ export default defineConfig([
       "react/jsx-filename-extension": [
         2,
         {
-          extensions: [".ts", ".js", ".jsx", ".tsx"]
-        }
+          extensions: [".ts", ".js", ".jsx", ".tsx"],
+        },
       ],
 
       "jsx-a11y/alt-text": [
@@ -100,8 +127,8 @@ export default defineConfig([
           img: ["Image"],
           object: ["Object"],
           area: ["Area"],
-          'input[type="image"]': ["InputImage"]
-        }
+          'input[type="image"]': ["InputImage"],
+        },
       ],
 
       camelcase: "off",
@@ -118,8 +145,8 @@ export default defineConfig([
           objects: "never",
           imports: "always-multiline",
           exports: "always-multiline",
-          functions: "never"
-        }
+          functions: "never",
+        },
       ],
 
       "react/jsx-props-no-spreading": "off",
@@ -127,8 +154,8 @@ export default defineConfig([
       "react/function-component-definition": [
         2,
         {
-          namedComponents: "arrow-function"
-        }
+          namedComponents: "arrow-function",
+        },
       ],
 
       "no-shadow": "off",
@@ -156,9 +183,9 @@ export default defineConfig([
             "?": "before",
             ":": "before",
             "&&": "after",
-            "||": "after"
-          }
-        }
+            "||": "after",
+          },
+        },
       ],
 
       "no-control-regex": 0,
@@ -166,15 +193,15 @@ export default defineConfig([
       "react/jsx-max-props-per-line": [
         "error",
         {
-          maximum: 5
-        }
+          maximum: 5,
+        },
       ],
 
       "no-multiple-empty-lines": [
         2,
         {
-          max: 1
-        }
+          max: 1,
+        },
       ],
 
       "arrow-parens": ["error", "as-needed"],
@@ -189,16 +216,16 @@ export default defineConfig([
           arrow: "parens",
           condition: "ignore",
           logical: "ignore",
-          prop: "ignore"
-        }
+          prop: "ignore",
+        },
       ],
 
       "max-len": [
         "error",
         {
           ignoreComments: true,
-          code: 120
-        }
+          code: 120,
+        },
       ],
 
       semi: ["error", "always"],
@@ -209,8 +236,8 @@ export default defineConfig([
         2,
         {
           ignoredNodes: ["TemplateLiteral"],
-          SwitchCase: 1
-        }
+          SwitchCase: 1,
+        },
       ],
 
       "react/jsx-boolean-value": ["error", "never"],
@@ -219,11 +246,11 @@ export default defineConfig([
         "error",
         {
           props: "never",
-          children: "ignore"
-        }
+          children: "ignore",
+        },
       ],
 
-      "react/jsx-no-duplicate-props": "error"
-    }
-  }
+      "react/jsx-no-duplicate-props": "error",
+    },
+  },
 ]);

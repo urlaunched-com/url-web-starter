@@ -1,0 +1,109 @@
+.error-modal {
+  &__content {
+    max-width: 100% !important;
+    width: 100%;
+    @include flex(row, center, center, nowrap);
+
+    @include tablet {
+      height: 100% !important;
+      position: absolute;
+      top: 90px;
+      @include flex(row, center, flex-start, nowrap);
+    }
+  }
+
+  &__wrapper {
+    max-width: 345px;
+    width: 100%;
+    padding: 16px;
+    background-color: $custom-basic-white;
+    border-radius: 16px;
+
+    @include tablet {
+      max-width: 612px;
+      width: 100%;
+    }
+  }
+
+  &__header {
+    @include flex(row, space-between, flex-start, nowrap);
+  }
+
+  &__title-block {
+    @include flex(row, center, center, nowrap);
+
+    gap: 8px;
+  }
+
+  &__header-title {
+    color: $custom-basic-error;
+
+    @include tablet {
+      font: $tablet-s1;
+    }
+
+    @include large-desktop {
+      font: $desktop-s1;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    @include flex-center;
+  }
+
+  &__info {
+    margin-top: 12px;
+    color: $custom-neutral-n700;
+    letter-spacing: 0.02em;
+
+    @include large-desktop {
+      font: $desktop-b2;
+    }
+  }
+
+  &__error-body {
+    margin-top: 14px;
+    background-color: $custom-red_10;
+    padding: 16px;
+    border-radius: 10px;
+    @include flex(column, flex-start, flex-start, nowrap);
+
+    gap: 6px;
+  }
+
+  &__method-code {
+    @include flex(column, flex-start, flex-start, wrap);
+
+    gap: 6px;
+
+    @include tablet {
+      @include flex(row, flex-start, flex-end, nowrap);
+
+      gap: 43px;
+    }
+
+    @include large-desktop {
+      gap: 26px;
+    }
+  }
+
+  &__close-btn {
+    padding: 0;
+    position: relative;
+    top: -4px;
+    right: 0;
+  }
+
+  &__close-btn-text {
+    font: $mobile-b2;
+
+    @include tablet {
+      font: $tablet-b2;
+    }
+
+    @include large-desktop {
+      font: $desktop-b2;
+    }
+  }
+}

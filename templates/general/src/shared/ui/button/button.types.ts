@@ -1,25 +1,27 @@
-import { LinkProps } from "next/link";
+import type { LinkProps } from "next/link";
 import { ButtonHTMLAttributes, HTMLAttributeAnchorTarget } from "react";
-import { ETypographyVariant } from "@/shared";
+import { E_Typography_Variant } from "@/shared/ui";
 
-interface IButtonWithoutLink extends ButtonHTMLAttributes<HTMLButtonElement> {
-  onClick?: () => void;
-  type?: "button"|"submit"|"reset";
-  text: string;
-  href?: undefined;
-  textVariant?: ETypographyVariant;
-  textClassName?: string;
-  target?: undefined;
+export enum E_BUTTON_VARIANT {
+  PRIMARY = "primary",
+  SECONDARY = "secondary",
 }
 
-interface IButtonWithLink extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> {
-  href: LinkProps["href"];
-  title: string;
-  text: string;
-  onClick?: () => void;
-  textVariant?: ETypographyVariant;
+interface IBaseButtonProps {
+  textVariant?: E_Typography_Variant;
   textClassName?: string;
-  target?: HTMLAttributeAnchorTarget
+  variant?: E_BUTTON_VARIANT;
+  text: string;
+  className?: string;
+  disabled?: boolean;
 }
 
-export type IButtonProps = IButtonWithoutLink|IButtonWithLink;
+interface IButtonAsButton
+  extends ButtonHTMLAttributes<HTMLButtonElement>,
+    IBaseButtonProps {
+  href?: never;
+  target?: never;
+  isExternalLink?: never;
+}
+
+export type IButtonProps = IButtonAsButton;

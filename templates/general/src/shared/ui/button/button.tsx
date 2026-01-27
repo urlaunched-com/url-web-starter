@@ -1,52 +1,53 @@
-import Link from "next/link";
-import { FC } from "react";
-import classNames from "classnames";
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
 
-import { createBem } from "@/shared/lib";
+import { cn } from "@/lib/utils";
 
-import styles from "./button.module.scss";
-import { IButtonProps } from "./button.types";
-import { ETypographyVariant, Typography } from "@/shared";
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  {
+    variants: {
+      variant: {
+        primary:
+          "bg-neutral-n950 rounded-xl text-primary-white hover:text-primary-p100 hover:cursor-pointer focus-visible:text-primary-p100 active:text-primary-p200 disabled:bg-neutral-n400 disabled:text-primary-white",
+        secondary:
+          "bg-primary-white border-1 border-neutral-n200 rounded-xl text-neutral-950n hover:cursor-pointer hover:bg-primary-p100 focus-visible:bg-primary-p200 disabled:bg-neutral-n200",
+        // TODO: add other variants
+        destructive:
+          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+        outline:
+          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+        ghost:
+          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+    },
+  },
+);
 
-const Button: FC<IButtonProps> = ({
-  type = "button",
-  onClick,
-  text,
-  href,
-  title,
-  textVariant = ETypographyVariant.MOBILE_B1,
-  className = "",
-  textClassName = "",
-  target,
+function Button({
+  className,
+  variant = "primary",
+  asChild = false,
   ...props
-}) => {
-  const bem = createBem("button", styles);
-
-  const buttonClass = classNames(bem(""), className);
-
-  if (href) {
-    return (
-      <Link href={href} title={title} className={buttonClass} target={target}>
-        <Typography
-          variant={textVariant}
-          Tag="span"
-          className={classNames(bem("text"), textClassName)}>
-          {text}
-        </Typography>
-      </Link>
-    );
-  }
+}: React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+  }) {
+  const Comp = asChild ? Slot : "button";
 
   return (
-    <button {...props} className={buttonClass} type={type} onClick={onClick}>
-      <Typography
-        variant={textVariant}
-        Tag="span"
-        className={classNames(bem("text"), textClassName)}>
-        {text}
-      </Typography>
-    </button>
+    <Comp
+      data-slot="button"
+      data-variant={variant}
+      className={cn(buttonVariants({ variant, className }))}
+      {...props}
+    />
   );
-};
+}
 
-export default Button;
+export { Button, buttonVariants };

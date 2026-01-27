@@ -1,2 +1,2 @@
 export { default as Typography } from "./typography";
-export { ETypographyVariant } from "./typography.types";
+export { E_Typography_Variant } from "./typography.types";

@@ -1,53 +1,39 @@
 "use client";
-
 import { useEffect, useState } from "react";
 
 import { IUseMediaQueryOptions } from "./use-media-query.types";
 
-const IS_SERVER = typeof window === "undefined";
+const IS_SSR = typeof window === "undefined";
+const MEDIA_QUERY_CHANGE_EVENT = "change";
 
 const useMediaQuery = (
   query: string,
-  { defaultValue = false, initializeWithValue = true }: IUseMediaQueryOptions = {},
+  {
+    defaultValue = false,
+    initializeWithValue = true,
+  }: IUseMediaQueryOptions = {},
 ): boolean => {
-  const getMatches = (query: string): boolean => {
-    if (IS_SERVER) {
-      return defaultValue;
-    }
+  // Checks if the media query matches
+  const checkMediaQuery = (query: string): boolean => {
+    if (IS_SSR) return defaultValue;
     return window.matchMedia(query).matches;
   };
 
-  const [matches, setMatches] = useState<boolean>(() => {
-    if (initializeWithValue) {
-      return getMatches(query);
-    }
-    return defaultValue;
-  });
+  // State to track if the media query matches
+  const [matches, setMatches] = useState<boolean>(() =>
+    initializeWithValue ? checkMediaQuery(query) : defaultValue,
+  );
 
-  // Handles the change event of the media query.
-  function handleChange() {
-    setMatches(getMatches(query));
-  }
+  // Updates the state when the media query changes
+  const updateMatches = () => setMatches(checkMediaQuery(query));
 
   useEffect(() => {
     const matchMedia = window.matchMedia(query);
+    updateMatches();
 
-    // Triggered at the first client-side load and if query changes
-    handleChange();
-
-    // Use deprecated `addListener` and `removeListener` to support Safari < 14 (#135)
-    if (matchMedia.addListener) {
-      matchMedia.addListener(handleChange);
-    } else {
-      matchMedia.addEventListener("change", handleChange);
-    }
-
+    matchMedia.addEventListener(MEDIA_QUERY_CHANGE_EVENT, updateMatches);
     return () => {
-      if (matchMedia.removeListener) {
-        matchMedia.removeListener(handleChange);
-      } else {
-        matchMedia.removeEventListener("change", handleChange);
-      }
+      matchMedia.removeEventListener(MEDIA_QUERY_CHANGE_EVENT, updateMatches);
     };
   }, [query]);
 
@@ -55,6 +41,3 @@ const useMediaQuery = (
 };
 
 export default useMediaQuery;
-
-// Example usage of useMediaQuery
-// const matches = useMediaQuery("(min-width: 768px)");

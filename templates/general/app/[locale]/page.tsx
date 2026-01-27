@@ -1,6 +1,6 @@
 import { FC } from "react";
 
-import { HomeView } from "@/views";
+import { HomeView } from "@/pages/home";
 
 const Home: FC = () => {
   return <HomeView />;

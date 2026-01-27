@@ -1,47 +1,88 @@
 "use client";
 
-import classNames from "classnames";
-import dynamic from "next/dynamic";
-import { ComponentType, FC, memo, useEffect, useState } from "react";
+import { FC, memo, useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
-import { createBem } from "@/shared";
-
-import styles from "./icon.module.scss";
 import { IIconProps } from "./icon.types";
 
-const Icon: FC<IIconProps> = ({ name, folder = "", className, onClick, ...props }) => {
-  const bem = createBem("icon", styles);
-  const [Svg, setSvg] = useState<ComponentType | null>(null);
-  const [prevName, setPrevName] = useState(name);
-  const [prevFolder, setPrevFolder] = useState(folder);
+const Icon: FC<IIconProps> = ({
+  name,
+  folder = "",
+  Tag = "div",
+  className,
+  svgClass,
+  onClick,
+  ...props
+}) => {
+  const path = `/assets/icons/${folder ? `${folder}/` : ""}${name}.svg`;
+  const [svgContent, setSvgContent] = useState<string>("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const loadSvg = async () => {
+    const fetchSvg = async () => {
       try {
-        const importedModule = await import(`@/public/assets/icons/${folder ? `${folder}/` : ""}${name}.svg`);
-        setSvg(() => importedModule.default);
-        setPrevName(name);
-        setPrevFolder(folder);
+        const response = await fetch(path);
+        const text = await response.text();
+        setSvgContent(text);
       } catch (error) {
-        console.warn(`Icon ${name} not found`);
-        setSvg(null);
+        console.error(`Failed to load SVG: ${path}`, error);
+      } finally {
+        setIsLoading(false);
       }
     };
-    loadSvg();
-  }, [name, folder]);
 
-  const DynamicSvg = dynamic(() =>
-    import(`@/public/assets/icons/${folder ? `${folder}/` : ""}${name}.svg`)
-      .then(module => module.default)
-      .catch(() => {
-        console.warn(`Icon ${name} not found`);
-      })
-  );
+    fetchSvg();
+  }, [path]);
+
+  if (isLoading) {
+    return (
+      <Tag className={twMerge("inline-block", className)} onClick={onClick}>
+        <div className="max-h-full max-w-full" />
+      </Tag>
+    );
+  }
+
+  // Parse SVG and apply classes
+  const parser = new DOMParser();
+  const svgDoc = parser.parseFromString(svgContent, "image/svg+xml");
+  const svgElement = svgDoc.querySelector("svg");
+
+  if (!svgElement) {
+    return (
+      <Tag className={twMerge("inline-block", className)} onClick={onClick}>
+        <img
+          src={path}
+          className={twMerge("max-h-full max-w-full", svgClass)}
+          alt=""
+        />
+      </Tag>
+    );
+  }
+
+  // Apply classes to the SVG element
+  const svgClasses = twMerge("max-h-full max-w-full", svgClass);
+  svgElement.setAttribute("class", svgClasses);
+
+  if (svgClass) {
+    const paths = svgElement.querySelectorAll(
+      "path, circle, rect, ellipse, polygon, polyline",
+    );
+    paths.forEach((element) => {
+      const fill = element.getAttribute("fill");
+      if (fill && fill !== "none" && fill !== "transparent") {
+        element.removeAttribute("fill");
+      }
+    });
+  }
+
+  const svgHTML = new XMLSerializer().serializeToString(svgElement);
 
   return (
-    <div onClick={onClick} className={classNames(bem(""), className)}>
-      {Svg ? <Svg {...props} /> : <DynamicSvg {...props} />}
-    </div>
+    <Tag
+      className={twMerge("inline-block", className)}
+      onClick={onClick}
+      dangerouslySetInnerHTML={{ __html: svgHTML }}
+    />
   );
 };
 
