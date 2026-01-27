@@ -1,13 +1,12 @@
-import classNames from "classnames";
-import { FC, HTMLAttributes, PropsWithChildren, PropsWithoutRef } from "react";
+import { FC } from "react";
+import { twMerge } from "tailwind-merge";
 
-import { createBem } from "@/shared";
+import { IContainerProps } from "./container.types";
 
-import styles from "./container.module.scss";
+const Container: FC<IContainerProps> = ({ children, className }) => {
+  const classes = twMerge("container desktop:mx-auto", className);
 
-const Container: FC<PropsWithoutRef<PropsWithChildren<HTMLAttributes<"div">>>> = ({ children, className }) => {
-  const bem = createBem("container", styles);
-  return <div className={classNames(bem(""), className)}>{children}</div>;
+  return <div className={classes}>{children}</div>;
 };
 
 export default Container;

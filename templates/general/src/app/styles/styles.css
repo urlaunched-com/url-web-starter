@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+/*  ---break---  */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1200px;
+
+  /*  Colors  */
+  /* Primary Colors */
+  --color-primary-white: #ffffff;
+  --color-primary-black: #000000;
+  --color-primary-red: #c53121;
+  --color-primary-green: #50c960;
+  --color-primary-yellow: #ffd93f;
+
+  --color-primary-p50: #f3faef;
+  --color-primary-p100: #eaf7e4;
+  --color-primary-p200: #d3edc5;
+  --color-primary-p300: #bde4a8;
+  --color-primary-p400: #9ed77f;
+  --color-primary-p500: #7ac950;
+  --color-primary-p600: #5eab35;
+  --color-primary-p700: #478027;
+  --color-primary-p800: #2f561b;
+  --color-primary-p900: #182b0d;
+  --color-primary-p950: #0d1707;
+
+  --color-neutral-n50: #f9fafa;
+  --color-neutral-n100: #f4f4f6;
+  --color-neutral-n200: #e6e6ea;
+  --color-neutral-n300: #dbdbe1;
+  --color-neutral-n400: #a5a7b5;
+  --color-neutral-n500: #818398;
+  --color-neutral-n600: #818398;
+  --color-neutral-n700: #5e6173;
+  --color-neutral-n800: #3e404c;
+  --color-neutral-n900: #202127;
+  --color-neutral-n950: #101014;
+
+  /*  text-sizes - Tailwind v4 syntax */
+  /* Desktop sizes */
+  --text-desktop-h1: 5rem;
+  --text-desktop-line-height-h1: 5.5rem;
+
+  --text-desktop-h2: 3rem;
+  --text-desktop-line-height-h2: 3.5rem;
+
+  --text-desktop-h3: 2.5rem;
+  --text-desktop-line-height-h3: 3rem;
+
+  --text-desktop-h4: 2rem;
+  --text-desktop-line-height-h4: 2.5rem;
+
+  --text-desktop-h5: 1.5rem;
+  --text-desktop-line-height-h5: 2rem;
+
+  --text-desktop-s1: 1.25rem;
+  --text-desktop-line-height-s1: 1.75rem;
+
+  --text-desktop-s2: 1.125rem;
+  --text-desktop-line-height-s2: 1.5rem;
+
+  --text-desktop-b1: 1rem;
+  --text-desktop-line-height-b1: 1.5rem;
+
+  /* Tablet sizes */
+  --text-tablet-h1: 4rem;
+  --text-tablet-line-height-h1: 4.5rem;
+
+  --text-tablet-h2: 3rem;
+  --text-tablet-line-height-h2: 3.5rem;
+
+  --text-tablet-h3: 2.5rem;
+  --text-tablet-line-height-h3: 3rem;
+
+  --text-tablet-h4: 2rem;
+  --text-tablet-line-height-h4: 2.5rem;
+
+  --text-tablet-h5: 1.5rem;
+  --text-tablet-line-height-h5: 2rem;
+
+  --text-tablet-s1: 1.25rem;
+  --text-tablet-line-height-s1: 1.75rem;
+
+  --text-tablet-s2: 1.125rem;
+  --text-tablet-line-height-s2: 1.5rem;
+
+  --text-tablet-b1: 1rem;
+  --text-tablet-line-height-b1: 1.5rem;
+
+  /* Mobile sizes */
+  --text-mobile-h1: 3rem;
+  --text-mobile-line-height-h1: 3.5rem;
+
+  --text-mobile-h2: 2.25rem;
+  --text-mobile-line-height-h2: 2.75rem;
+
+  --text-mobile-h3: 2rem;
+  --text-mobile-line-height-h3: 2.5rem;
+
+  --text-mobile-h4: 1.75rem;
+  --text-mobile-line-height-h4: 2.25rem;
+
+  --text-mobile-h5: 1.5rem;
+  --text-mobile-line-height-h5: 2rem;
+  --text-mobile-s1: 1.25rem;
+  --text-mobile-line-height-s1: 1.75rem;
+
+  --text-mobile-s2: 1.125rem;
+  --text-mobile-line-height-s2: 1.5rem;
+
+  --text-mobile-b1: 1rem;
+  --text-mobile-line-height-b1: 1.5rem;
+
+  /* Font Families */
+  --font-family-figtree: var(--font-figtree), sans-serif;
+  --font-family-sans: var(--font-figtree), sans-serif;
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 15px;
+  @media (width >= 768px) {
+    max-width: 768px;
+    padding-inline: 45px;
+  }
+  @media (width >= 1200px) {
+    max-width: 1440px;
+    padding-inline: 0;
+  }
+}
+
+@layer components {
+  a,
+  button,
+  a > *,
+  button > *,
+  details,
+  details > * {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  * {
+    @apply disabled:cursor-not-allowed;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply outline-hidden;
+  }
+
+  body:has(dialog[open]) {
+    @apply desktop:touch-auto touch-none overflow-hidden;
+  }
+
+  body {
+    font-family: var(--font-figtree), sans-serif;
+  }
+}

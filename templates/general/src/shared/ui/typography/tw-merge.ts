@@ -1,0 +1,40 @@
+import { extendTailwindMerge } from "tailwind-merge";
+
+export const twMergeCustom = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        "text-desktop-b1",
+        "text-desktop-b2",
+        "text-desktop-c1",
+        "text-desktop-h1",
+        "text-desktop-h2",
+        "text-desktop-h3",
+        "text-desktop-h4",
+        "text-desktop-h5",
+        "text-desktop-s1",
+        "text-desktop-s2",
+        "text-tablet-b1",
+        "text-tablet-b2",
+        "text-tablet-c1",
+        "text-tablet-h1",
+        "text-tablet-h2",
+        "text-tablet-h3",
+        "text-tablet-h4",
+        "text-tablet-h5",
+        "text-tablet-s1",
+        "text-tablet-s2",
+        "text-mobile-b1",
+        "text-mobile-b2",
+        "text-mobile-c1",
+        "text-mobile-h1",
+        "text-mobile-h2",
+        "text-mobile-h3",
+        "text-mobile-h4",
+        "text-mobile-h5",
+        "text-mobile-s1",
+        "text-mobile-s2",
+      ],
+    },
+  },
+});

@@ -6,7 +6,13 @@ import { FC, useState } from "react";
 import customImageLoader from "./custom-image-loader";
 import { ICustomImageProps } from "./custom-image.types";
 
-const CustomImage: FC<ICustomImageProps> = ({ alt, title, src: currentSrc, withPlaceholder, ...props }) => {
+const CustomImage: FC<ICustomImageProps> = ({
+  alt,
+  title,
+  src: currentSrc,
+  withPlaceholder,
+  ...props
+}) => {
   const [hasPlaceholder, setHasPlaceholder] = useState(withPlaceholder);
   const [isError, setIsError] = useState(false);
 
@@ -21,7 +27,9 @@ const CustomImage: FC<ICustomImageProps> = ({ alt, title, src: currentSrc, withP
     }
   };
 
-  const isExternal = hasPlaceholder ? false : typeof currentSrc === "string" && currentSrc.includes("http");
+  const isExternal = hasPlaceholder
+    ? false
+    : typeof currentSrc === "string" && currentSrc.includes("http");
   const loader = isExternal ? customImageLoader : undefined;
 
   if (isError) {

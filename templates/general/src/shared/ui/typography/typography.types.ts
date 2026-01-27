@@ -1,6 +1,17 @@
 import { PropsWithChildren } from "react";
 
-export enum ETypographyVariant {}
+export enum E_Typography_Variant {
+  H1 = "h1",
+  H2 = "h2",
+  H3 = "h3",
+  H4 = "h4",
+  H5 = "h5",
+  S1 = "s1",
+  B1 = "b1",
+  B2 = "b2",
+  C1 = "c1",
+  S2 = "s2",
+}
 
 type TextTags =
   | "p"
@@ -35,10 +46,11 @@ type TextTags =
   | "rp"
   | "bdi"
   | "bdo"
+  | "summary"
   | "wbr";
 
 export interface ITypographyProps extends PropsWithChildren {
-  variant?: ETypographyVariant;
+  variant?: E_Typography_Variant;
   className?: string;
   Tag?: TextTags;
 }

@@ -1,1 +1,0 @@
-export { createBem } from "./bem";

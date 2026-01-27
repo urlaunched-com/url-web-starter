@@ -1,29 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IWindowSize } from "./use-window-size.types";
+
+// Constants
+const INITIAL_WINDOW_SIZE: IWindowSize = { width: 0, height: 0 };
+const RESIZE_EVENT = "resize";
 
 export const useWindowSize = () => {
-  const [windowSize, setWindowSize] = useState<{ width: number; height: number }>({
-    width: 0,
-    height: 0,
-  });
+  const [windowSize, setWindowSize] =
+    useState<IWindowSize>(INITIAL_WINDOW_SIZE);
+
+  const updateWindowSize = () => {
+    const width: number = window.innerWidth;
+    const height: number = window.innerHeight;
+    setWindowSize({ width, height });
+  };
+
+  const cleanupResizeListener = () => {
+    window.removeEventListener(RESIZE_EVENT, updateWindowSize);
+  };
 
   useEffect(() => {
-    setWindowSize({
-      width: window.innerWidth,
-      height: window.innerHeight,
-    });
-
-    const handleResize = () => {
-      setWindowSize({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
+    updateWindowSize();
+    window.addEventListener(RESIZE_EVENT, updateWindowSize);
+    return cleanupResizeListener;
   }, []);
 
   return windowSize;

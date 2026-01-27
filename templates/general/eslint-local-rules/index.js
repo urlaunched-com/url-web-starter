@@ -24,9 +24,12 @@ module.exports = {
         JSXOpeningElement(node) {
           const isAnchor = node.name.name === "a";
           const isNextLink = node.name.name === "Link";
-          const isImage = node.name.name === "img" || node.name.name === "Image";
+          const isImage =
+            node.name.name === "img" || node.name.name === "Image";
 
-          const hasTitle = node.attributes.some(attr => attr.name && attr.name.name === "title");
+          const hasTitle = node.attributes.some(
+            (attr) => attr.name && attr.name.name === "title",
+          );
 
           if ((isAnchor || isNextLink) && !hasTitle) {
             context.report({

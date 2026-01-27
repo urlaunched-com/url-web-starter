@@ -1,16 +1,27 @@
 "use client";
 
-import { Analytics, logEvent } from "firebase/analytics";
+import { initAnalytics } from "./init-analytics";
 
-import { amplitudeAnalyticsInstance, firebaseAnalyticsInstance } from "@/shared";
-
-const createEventLogger = <T = Record<string, any>>(eventName: string, defaultParams: T = {} as T) => {
-  return (params: T = {} as T) => {
+const createEventLogger = <T = Record<string, any>>(
+  eventName: string,
+  defaultParams: T = {} as T,
+) => {
+  return async (params: T = {} as T) => {
     const finalParams = { ...defaultParams, ...params } as Record<string, any>;
+
+    await initAnalytics();
+
+    const { firebaseAnalyticsInstance, amplitudeAnalyticsInstance } =
+      await import("./init-analytics");
+
     if (firebaseAnalyticsInstance) {
-      logEvent(firebaseAnalyticsInstance as Analytics, eventName, finalParams);
+      const { logEvent } = await import("firebase/analytics");
+      logEvent(firebaseAnalyticsInstance, eventName, finalParams);
     }
-    amplitudeAnalyticsInstance.track(eventName, finalParams);
+
+    if (amplitudeAnalyticsInstance) {
+      amplitudeAnalyticsInstance.track(eventName, finalParams);
+    }
   };
 };
 
